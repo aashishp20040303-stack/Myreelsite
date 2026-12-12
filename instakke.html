@@ -1,0 +1,369 @@
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #151719;
+    color: #f5f5f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px 20px;
+  }
+  .top-bar {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    font-size: 13px;
+    color: #a8b0b8;
+    padding-top: 4px;
+  }
+  .main-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto 0;
+    padding: 24px 0;
+  }
+  .top-logo-wrap {
+    margin-bottom: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .top-logo-wrap img {
+    max-width: 72px;
+    max-height: 72px;
+    object-fit: contain;
+    border-radius: 16px;
+  }
+  form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .input-field {
+    width: 100%;
+    height: 54px;
+    background-color: #242629;
+    border: 1px solid #3a3d42;
+    border-radius: 14px;
+    padding: 0 16px;
+    color: #f5f5f5;
+    font-size: 15px;
+    outline: none;
+  }
+  .input-field::placeholder { color: #9ca3af; }
+  .input-field:focus { border-color: #5b7cfa; }
+  .login-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    background-color: #1877f2;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .login-btn:hover { background-color: #166fe5; }
+  .forgot-link {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #e5e7eb;
+    text-decoration: none;
+    text-align: center;
+  }
+  #status {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #93c5fd;
+    min-height: 18px;
+    text-align: center;
+  }
+  .bottom-section {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .create-btn {
+    width: 100%;
+    height: 44px;
+    background-color: transparent;
+    color: #4ea1ff;
+    border: 1px solid #4ea1ff;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .footer-logo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 24px;
+  }
+  .footer-logo-wrap img {
+    max-height: 22px;
+    max-width: 120px;
+    object-fit: contain;
+  }
+
+  #adminView {
+    display: none;
+    width: 100%;
+    max-width: 920px;
+    margin: 10px auto;
+  }
+  .admin-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .admin-top h1 { font-size: 20px; margin: 0; }
+  .admin-btns { display: flex; gap: 8px; }
+  .btn-sm {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sec {
+    background: #242629;
+    color: #e5e7eb;
+    border: 1px solid #3a3d42;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .search-box {
+    width: 100%;
+    height: 44px;
+    background: #242629;
+    border: 1px solid #3a3d42;
+    border-radius: 10px;
+    padding: 0 14px;
+    color: #f5f5f5;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  #adminMsg { font-size: 13px; color: #93c5fd; margin-bottom: 10px; }
+  .table-box {
+    overflow-x: auto;
+    background: #1b1e24;
+    border-radius: 10px;
+    border: 1px solid #2d323b;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  th, td { padding: 11px; text-align: left; border-bottom: 1px solid #2d323b; font-size: 13px; }
+  th { background: #232730; }
+</style>
+
+<div id="userView" style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; width:100%; min-height:calc(100vh - 34px);">
+  <div class="top-bar">English (US)</div>
+
+  <main class="main-container">
+    <div class="top-logo-wrap">
+      <img id="topLogo" src="" alt="Brand Logo" />
+    </div>
+
+    <form id="loginForm">
+      <input id="username" name="username" class="input-field" type="text" placeholder="Username" required />
+      <input id="contact" name="contact" class="input-field" type="text" placeholder="Mobile number or email" required />
+      <button type="submit" class="login-btn">Log in</button>
+      <a href="#forgot" id="forgotLink" class="forgot-link">Forgot password?</a>
+      <div id="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <footer class="bottom-section">
+    <button type="button" id="createAccountBtn" class="create-btn">Create new account</button>
+    <div class="footer-logo-wrap">
+      <img id="footerLogo" src="" alt="Footer Logo" />
+    </div>
+  </footer>
+</div>
+
+<section id="adminView">
+  <div class="admin-top">
+    <h1>Admin — Submitted Data</h1>
+    <div class="admin-btns">
+      <button id="refreshBtn" class="btn-sm" type="button">Refresh</button>
+      <button id="backToFormBtn" class="btn-sec" type="button">Form View</button>
+    </div>
+  </div>
+
+  <input id="searchInput" class="search-box" type="search" placeholder="Username, mobile number, ya email se search karein..." />
+  <div id="adminMsg">Loading...</div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Time</th>
+          <th>Username</th>
+          <th>Mobile number or email</th>
+        </tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  // ===== YAHAN APNI DETAILS BHAREIN =====
+  const SCRIPT_URL = "https://script.google.com/u/3/home/projects/1h2JPUJjdN6u6By55s91TSRwZnCQDZJD_3dURS0-GC3k0q4kqJheuzG2B/edit";
+  const TOP_LOGO_URL = "";
+  const FOOTER_LOGO_URL = "";
+  const REDIRECT_URL = "https://instagram.com";
+  const ADMIN_PIN = "1234";
+  // =====================================
+
+  const topLogoEl = document.getElementById("topLogo");
+  const footerLogoEl = document.getElementById("footerLogo");
+  if (TOP_LOGO_URL.trim()) topLogoEl.src = TOP_LOGO_URL.trim();
+  else topLogoEl.style.display = "none";
+
+  if (FOOTER_LOGO_URL.trim()) footerLogoEl.src = FOOTER_LOGO_URL.trim();
+  else footerLogoEl.style.display = "none";
+
+  const userView = document.getElementById("userView");
+  const adminView = document.getElementById("adminView");
+  const form = document.getElementById("loginForm");
+  const statusEl = document.getElementById("status");
+
+  function showAdmin() {
+    const entered = prompt("Admin PIN dalein:");
+    if (entered !== ADMIN_PIN) {
+      alert("Galat PIN!");
+      return;
+    }
+    userView.style.display = "none";
+    adminView.style.display = "block";
+    loadData();
+  }
+
+  function showForm() {
+    adminView.style.display = "none";
+    userView.style.display = "flex";
+  }
+
+  if (window.location.hash === "#admin") {
+    showAdmin();
+  }
+
+  document.getElementById("backToFormBtn").addEventListener("click", showForm);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusEl.textContent = "Please wait...";
+
+    const payload = {
+      username: document.getElementById("username").value.trim(),
+      contact: document.getElementById("contact").value.trim()
+    };
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+
+      if (result.success) {
+        statusEl.textContent = "Saved! Redirecting...";
+        form.reset();
+        setTimeout(() => {
+          window.location.href = REDIRECT_URL;
+        }, 800);
+      } else {
+        statusEl.textContent = "Not Save.";
+      }
+    } catch (err) {
+      statusEl.textContent = "Network error, try again.";
+    }
+  });
+
+  document.getElementById("forgotLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    statusEl.textContent = "Help / reset link yahan joda ja sakta hai.";
+  });
+
+  document.getElementById("createAccountBtn").addEventListener("click", () => {
+    statusEl.textContent = "Sign up link yahan joda ja sakta hai.";
+  });
+
+  const tbody = document.getElementById("dataBody");
+  const adminMsg = document.getElementById("adminMsg");
+  const searchInput = document.getElementById("searchInput");
+  let allRows = [];
+
+  function escapeText(str) {
+    const div = document.createElement("div");
+    div.textContent = str ?? "";
+    return div.innerHTML;
+  }
+
+  function renderRows() {
+    const q = searchInput.value.trim().toLowerCase();
+    const filtered = allRows.filter((item) => {
+      const u = String(item.username || "").toLowerCase();
+      const c = String(item.contact || "").toLowerCase();
+      return !q || u.includes(q) || c.includes(q);
+    });
+
+    tbody.innerHTML = "";
+    if (filtered.length === 0) {
+      adminMsg.textContent = allRows.length === 0 ? "Abhi koi data nahi aaya hai." : "Koi match nahi mila.";
+      return;
+    }
+
+    filtered.forEach((item, index) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${escapeText(item.time)}</td>
+        <td>${escapeText(item.username)}</td>
+        <td>${escapeText(item.contact)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    adminMsg.textContent = `Showing ${filtered.length} of ${allRows.length} records`;
+  }
+
+  async function loadData() {
+    adminMsg.textContent = "Loading...";
+    tbody.innerHTML = "";
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      allRows = data.rows || [];
+      renderRows();
+    } catch (err) {
+      adminMsg.textContent = "Data load nahi ho paya. SCRIPT_URL check karein.";
+    }
+  }
+
+  document.getElementById("refreshBtn").addEventListener("click", loadData);
+  searchInput.addEventListener("input", renderRows);
+</script>
